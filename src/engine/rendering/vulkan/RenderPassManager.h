@@ -31,7 +31,7 @@ class RenderPassManager{
 
             //pass not present so we create it
             auto pass = std::make_unique<T>(std::forward<Args>(args)...); //perfect forwarding to retains lvalue or rvalue
-            T* passPtr = pass.get()
+            T* passPtr = pass.get();
             renderPasses[name] = std::move(pass);
             dirty = true;
 

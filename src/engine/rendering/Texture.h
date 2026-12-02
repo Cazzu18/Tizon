@@ -39,49 +39,16 @@ class Texture : public Resource {
     public:
         explicit Texture(const std::string& id) : Resource(id) {}
 
-        ~Texture() override {
-            Unload(); // ensure proper cleanup when object destroyed
-        }
+        ~Texture() override;
 
         //TODO: might be doLoad. See Resource.h
-        bool Load() override {
-            //Step 2a: construct file path using resource ID and expected format
-            std::string filePath = "textures/" + GetId() + ".ktx";
-
-            //Step 2b: Loading raw image data from disk with formoat detection
-            unsigned char* data = LoadImageData(filePath, &width, &height, &channels); //&width = address of width. Pointer.
-            if(!data){
-                return false; //failed to load
-            }
-
-            //Step 2c: Transform raw pixel data into Vulkan GPU resources
-            CreateVulkanImage(data, width, height, channels);
-
-            //Step 2d: Clean up temporary CPU memory to preven any leaks
-            FreeImageData(data);
-
-            return Resource::Load(); //marking resource as successfully loaded
-        }
+        bool Load() override;
 
         /*
             The cleanup sequence follows Vulkan’s object dependency requirements, where objects must be destroyed in reverse order of their creation to avoid validation errors and potential driver crashes. 
             The sampler and image view depend on the image, so they must be destroyed first. The memory allocation is released last since it backs the image object.
         */
-        void Unload() override {
-            if(IsLoaded()){
-                //Step 3a: Obtain device handle for resource destruction
-                vk::Device device = GetDevice();
-
-                //Step 3b : Destroy GPU object in revers creation order
-                device.destroySampler(sampler);
-                device.destroyImageView(imageView);
-                device.destroyImage(image);
-                device.freeMemory(memory);
-
-                //Step 3c: Update base class state to reflect unloaded state
-                Resource::Unload();
-            }
-        }
+        void Unload();
 
         //public interface for accessing Vulkan resources safely
         vk::Image GetImage() const {return image;}
@@ -89,34 +56,8 @@ class Texture : public Resource {
         vk::Sampler GetSampler() const {return sampler;}
 
     private:
-        unsigned char* LoadImageData(const std::string& filePath, int* width, int* height, int* channels){
-            //implementation using stb_image or ktx library
-            //this methods abstracts the details of different image format support and provides a consistent interface for pixel data loading
-            return nullptr;
-        }
-
-        void FreeImageData(unsigned char* data){
-            //implementation using stb_image or ktx
-            //We ensure proper cleanup of image loader specific memory allocations
-            //NOTE: different libraries may require different cleanup approached
-        }
-
-        void CreateVulkanImage(unsigned char* data, int width, int height, int channels){
-            // Implementation to create Vulkan image, allocate memory, and upload data
-            // This involves complex Vulkan operations including:
-            // - Format selection based on channel count and data type
-            // - Memory allocation with appropriate usage flags
-            // - Image creation with optimal tiling and layout
-            // - Data upload via staging buffers for efficiency
-            // - Image view creation for shader access
-            // - Sampler creation with appropriate filtering settings
-        }
-
-        vk::Device GetDevice(){
-            // Get device from somewhere (e.g., singleton or parameter)
-            // Production code would use dependency injection or service location
-            // to provide the Vulkan device handle without tight coupling
-            // ...
-            return vk::Device(); // Placeholder
-        }
+        unsigned char* LoadImageData(const std::string& filePath, int* width, int* height, int* channels);
+        void FreeImageData(unsigned char* data);
+        void CreateVulkanImage(unsigned char* data, int width, int height, int channels);
+        vk::Device GetDevice();
 };

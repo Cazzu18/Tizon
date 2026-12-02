@@ -22,15 +22,8 @@ class Resource {
         bool IsLoaded() const {return loaded; }
 
         //Virtual interface for resource specific loading and unloading behavior
-        bool Load() {
-            loaded = doLoad();
-            return loaded;
-        }
-
-        void Unload() {
-            doUnload();
-            loaded = false;
-        }
+        bool Load();
+        void Unload();
 
     protected:
         virtual bool doLoad() = 0;
