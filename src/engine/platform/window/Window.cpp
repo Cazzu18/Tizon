@@ -15,10 +15,11 @@ void Window::initWindow(){
 }
 
 //static because GLFW does not know how to properly call a member function with the right this pointer to our Tizon instance
-// static void window::framebufferResizeCallback(GLFWwindow* window, int width, int height){
-//     auto app = reinterpret_cast<window*>(glfwGetWindowUserPointer(window));
-//     app->framebufferResized = true;
-// }
+//hookup when drawing frames
+void Window::framebufferResizeCallback(GLFWwindow* window, int width, int height){
+    auto app = reinterpret_cast<Window*>(glfwGetWindowUserPointer(window));
+    app->framebufferResized = true;
+}
 
 void Window::mainLoop(){
     while(!glfwWindowShouldClose(Window::window)){
