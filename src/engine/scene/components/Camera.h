@@ -1,6 +1,8 @@
 #pragma once
 #include <glm/glm.hpp> //linear algebra related types like vectors and matrices
 
+
+//TODO: Consolidate Camera and CameraComponent into CameraComponent for consistency.
 enum class CameraMovemnt {
     FOWARD,
     BACKWARD,
