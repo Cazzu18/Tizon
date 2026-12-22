@@ -4,10 +4,21 @@
 #include "Frustum.h"
 
 void CameraComponent::SetPerspective(float fov, float aspect, float near, float far){
-    CameraComponent::CamerfieldOfView = fov;
+    CameraComponent::fieldOfView = fov;
     CameraComponent::aspectRatio = aspect;
     CameraComponent::nearPlane = near;
     CameraComponent::farPlane = far;
+    CameraComponent::projectionDirty = true;
+}
+
+void CameraComponent::SetFieldOfView(float fov){
+    CameraComponent::fieldOfView = fov;
+    CameraComponent::projectionDirty = true;
+}
+
+
+void CameraComponent::SetAspectRatio(float aspect){
+    CameraComponent::aspectRatio = aspect;
     CameraComponent::projectionDirty = true;
 }
 
@@ -19,10 +30,10 @@ glm::mat4 CameraComponent::GetViewMatrix() const {
         glm::quat rotation = transform->GetRotation();
 
         //Forward vector(local Z)
-        glm::vec3 forward = rotation * glm::vec3(0.0f, 0.0f, -1.0f);
+        glm::vec3 forward = transform->GetForward();
 
         //up vector(local +Y)
-        glm::vec3 up = rotation * glm::vec(0.0f, 1.0f, 0.0f);
+        glm::vec3 up = transform->GetUp();
 
         return glm::lookAt(position, position + forward, up); //technically this is the inverse of the camera's model matrix and it(view matrix) transforms vertices from world space(which came from multiplying vertices by Model matrix) to camera space. This is Everything viewable.
     }
@@ -44,6 +55,11 @@ glm::mat4 CameraComponent::GetProjectionMatrix() const {
     return projectionMatrix; //Transforms vertices from camera space to normalized device coordinates(How much of what's "viewable" we see and how we see it(orthographic or perspective(objects further away seems smaller)))
 }
 
-Frustum CameraComponent::GetFrustum() const {
+float CameraComponent::GetFieldOfView const {
+    return CameraComponent::fieldOfView;
+}
 
+Frustum CameraComponent::GetFrustum() const {
+    //TODO
+    return;
 }

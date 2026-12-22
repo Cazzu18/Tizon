@@ -48,6 +48,7 @@ class Entity {
             T* componentPtr = component.get();//retrieving the raw pointer that the smart pointer is managing
             componentMap[typeID] = componentPtr; //adding key value pair
             components.push_back(std::move(component)); //transfer ownership
+            componentPtr->SetOwner(this); //owner assignment
             return componentPtr;
         }
 

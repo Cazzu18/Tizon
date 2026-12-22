@@ -32,6 +32,9 @@ class TransformComponent : public Component {
         const glm::vec3& GetPosition() const {return position; }
         const glm::quat& GetRotation() const {return rotation; }
         const glm::vec3& GetScale() const {return scale; }
+        glm::vec3 GetForward() const;
+        glm::vec3 GetUp() const;
+        glm::vec3 GetRight() const;
         glm::mat4 GetTransformMatrix() const;
         //const GetForward() const {}
 

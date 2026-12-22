@@ -9,6 +9,7 @@
 #include <iostream>
 #include <glm/glm.hpp>
 
+//TODO: add appropriate header
 
 //Component that listens for events
 class CameraController : public Component, public EventListener {
@@ -104,3 +105,15 @@ class CameraController : public Component, public EventListener {
         }
 
 };
+
+/*
+ A camera entity should conceptually look like:
+    
+    auto* transform = cameraEntity.AddComponent<TransformComponent>();
+    transform->SetPosition(initialPosition);
+
+    auto* camera = cameraEntity.AddComponent<CameraComponent>();
+    camera->SetPerspective(fov, aspectRatio, nearPlane, farPlane);
+
+    cameraEntity.AddComponent<ThirdPersonCameraController>(targetEntity);
+*/
