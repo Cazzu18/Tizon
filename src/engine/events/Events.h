@@ -52,6 +52,30 @@ class KeyReleaseEvent : public Event {
                             static_cast<int>(EventCategory::Keyboard))
 };
 
+class MouseMoveEvent : public Event {
+    private:
+        float xOffset;
+        float yOffset;
+    public:
+        MouseMoveEvent(float x, float y) : xOffset(x), yOffset(y) {}
+
+        float GetXOffset() const { return xOffset; }
+        float GetYOffset() const { return yOffset; }
+
+        DEFINE_EVENT_TYPE_CATEGORY(MouseMoveEvent, static_cast<int>(EventCategory::Input) | static_cast<int>(EventCategory::Mouse))
+};
+
+class MouseScrollEvent : public Event {
+    private:
+        float yOffset;
+    public:
+        MouseScrollEvent(float y) : yOffset(y) {}
+
+        float GetYOffset() const { return yOffset; }
+
+        DEFINE_EVENT_TYPE_CATEGORY(MouseScrollEvent, static_cast<int>(EventCategory::Input) | static_cast<int>(EventCategory::Mouse))
+};
+
 
 /*
     Event Bubbling and Capturing

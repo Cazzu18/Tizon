@@ -6,7 +6,7 @@ void InputSystem::Update(){
     //...
 
     //example
-    ProcessKeyPress(KEY_W, false);
+    //ProcessKeyPress(KEY_W, false);
 }
 
 void InputSystem::ProcessKeyPress(int keyCode, bool repeat){
@@ -31,4 +31,19 @@ void InputSystem::ProcessKeyRelease(int keyCode, bool repeat){
     }
 
     keyState = false;
+}
+
+void InputSystem::ProcessMouseMovement(float xOffset, float yOffset){
+    //Mouse movement event handling logic
+    //...
+
+    MouseMoveEvent event(xOffset, yOffset);
+    eventBus.PublishEvent(event);
+}
+
+void InputSystem::ProcessMouseScroll(float yOffset){
+    //Mouse scroll event handling logic
+    //...
+    MouseScrollEvent event(yOffset);
+    eventBus.PublishEvent(event);
 }

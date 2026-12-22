@@ -16,7 +16,6 @@ glm::mat4 TransformComponent::GetTransformMatrix() const {
     return transformMatrix;
 }
 
-
 //TODO: verify. Might need to calculate from rotation on demand
 
 glm::vec3 TransformComponent::GetForward() const {

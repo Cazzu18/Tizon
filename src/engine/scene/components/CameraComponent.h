@@ -1,7 +1,8 @@
 #pragma once
 #include "Component.h"
 #include <glm/glm.hpp>
-#include "Frustum.h"
+
+class Frustum;
 
 enum class CameraMovemnt {
     FOWARD,

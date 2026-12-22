@@ -5,13 +5,14 @@
 #include "EventBus.h"
 #include "TransformComponent.h"
 #include "Events.h"
+#include "Frustum.h"
 
 #include <iostream>
 #include <glm/glm.hpp>
 
 //TODO: add appropriate header
 
-//Component that listens for events
+//Camera Controller Component that LISTENS (Listener) for events
 class CameraController : public Component, public EventListener {
     private:
         CameraComponent* camera;
@@ -22,6 +23,12 @@ class CameraController : public Component, public EventListener {
         bool moveBackward = false;
         bool moveLeft = false;
         bool moveRight = false;
+        bool moveUp = false;
+        bool moveDown = false;
+
+        float xOffset = 0.0f;
+        float yOffset = 0.0f;
+        bool zoom = false;
 
     public:
         void Initialize(){
@@ -36,21 +43,49 @@ class CameraController : public Component, public EventListener {
 
             //handling movement
             glm::vec3 movement(0.0f);
+            auto transform = GetOwner()->GetComponent<TransformComponent>();
 
             if(moveForward) movement.z -= 1.0f;
             if(moveBackward) movement.z += 1.0f;
             if(moveLeft) movement.x -= 1.0f;
             if(moveRight) movement.x += 1.0f;
+            if(moveUp) movement.y += 1.0f; //TODO: verify if this is correct
+            if(moveDown) movement.y -= 1.0f;
 
             //if magnitude(sqrt(x^2 + y^2 + z^2)) of the 3 dimensional vec > 0.0f which indicates movement
             if(glm::length(movement) > 0.0f){
                 movement = glm::normalize(movement) * moveSpeed * deltaTime;
-                
-                auto transform = GetOwner()->GetComponent<TransformComponent>();
+
                 if(transform){
                     glm::vec3 position = transform->GetPosition();
                     position += movement;
                     transform->SetPosition(position);
+                }
+            }
+
+            if (xOffset != 0.0f || yOffset != 0.0f){
+                xOffset *= rotateSpeed;
+                yOffset *= rotateSpeed;
+
+                if(transform){
+                    glm::quat rotation = transform->GetRotation();
+
+                    //Creating quaternions for pitch and yaw rotations
+                    glm::quat pitchQuat = glm::angleAxis(glm::radians(yOffset), glm::vec3(1.0f, 0.0f, 0.0f)); //pitch around local X-axis
+                    glm::quat yawQuat = glm::angleAxis(glm::radians(xOffset), glm::vec3(0.0f, 1.0f, 0.0f)); //yaw around local Y-axis
+
+                    //Combining rotations (order matters)
+                    rotation = yawQuat * rotation * pitchQuat; //applying yaw first then pitch
+
+                    transform->SetRotation(rotation);
+                }
+            }
+
+            if(zoom){
+                if(yOffset > 0.0f){
+                    camera->SetFieldOfView(camera->GetFieldOfView() - 1.0f); //zoom in
+                } else if(yOffset < 0.0f){
+                    camera->SetFieldOfView(camera->GetFieldOfView() + 1.0f); //zoom out
                 }
             }
         }
@@ -65,6 +100,8 @@ class CameraController : public Component, public EventListener {
                     case KEY_A: moveBackward = true; break;
                     case KEY_S: moveLeft = true; break;
                     case KEY_D: moveRight = true; break;
+                    case KEY_SPACE: moveUp = true; break;
+                    case KEY_LEFT_CONTROL: moveDown = true; break;
                 }
 
                 return false;
@@ -77,6 +114,8 @@ class CameraController : public Component, public EventListener {
                     case KEY_A: moveBackward = false; break;
                     case KEY_S: moveLeft = false; break;
                     case KEY_D: moveRight = false; break;
+                    case KEY_SPACE: moveUp = false; break;
+                    case KEY_LEFT_CONTROL: moveDown = false; break;
                 }
 
                 return false;
@@ -86,8 +125,34 @@ class CameraController : public Component, public EventListener {
             dispatcher.Dispatch<WindowResizeEvent>([this](const WindowResizeEvent& e){
                 if(camera){
                     float aspectRatio = static_cast<float>(e.GetWidth()) / static_cast<float>(e.GetHeight());
-                    camera->SetAspectRatio(aspectRatio); //TODO handle setting aspect ratio
+                    camera->SetAspectRatio(aspectRatio);
                 }
+                return false;
+            });
+
+            //Handling mouse movement events
+            //TODO: might need to consider constraining pitch
+            dispatcher.Dispatch<MouseMoveEvent>([this](const MouseMoveEvent& e){
+                float xOff = static_cast<float>(e.GetXOffset());
+                float yOff = static_cast<float>(e.GetYOffset());
+
+                if(camera && (xOff != 0.0f || yOff != 0.0f)){
+                    xOffset = xOff;
+                    yOffset = yOff;
+                }
+
+                return false;
+                //carry on
+            });
+
+            dispatcher.Dispatch<MouseScrollEvent>([this](const MouseScrollEvent& e){
+                float yOff = static_cast<float>(e.GetYOffset());
+                
+                if(camera && yOff != 0.0f){
+                    yOffset = yOff;
+                    zoom = true;
+                }
+
                 return false;
             });
         }
