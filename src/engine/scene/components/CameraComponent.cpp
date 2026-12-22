@@ -1,5 +1,7 @@
 #include "CameraComponent.h"
 #include "TransformComponent.h"
+#include <glm/glm.hpp>
+#include "Frustum.h"
 
 void CameraComponent::SetPerspective(float fov, float aspect, float near, float far){
     CameraComponent::CamerfieldOfView = fov;
@@ -40,4 +42,8 @@ glm::mat4 CameraComponent::GetProjectionMatrix() const {
     }
 
     return projectionMatrix; //Transforms vertices from camera space to normalized device coordinates(How much of what's "viewable" we see and how we see it(orthographic or perspective(objects further away seems smaller)))
+}
+
+Frustum CameraComponent::GetFrustum() const {
+
 }

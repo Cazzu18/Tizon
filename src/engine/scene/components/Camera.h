@@ -3,14 +3,14 @@
 
 
 //TODO: Consolidate Camera and CameraComponent into CameraComponent for consistency.
-enum class CameraMovemnt {
-    FOWARD,
-    BACKWARD,
-    LEFT,
-    RIGHT,
-    UP,
-    DOWN
-}:
+// enum class CameraMovement {
+//     FORWARD,
+//     BACKWARD,
+//     LEFT,
+//     RIGHT,
+//     UP,
+//     DOWN
+// }:
 
 class Camera {
 	private:

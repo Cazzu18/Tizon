@@ -1,6 +1,16 @@
 #pragma once
 #include "Component.h"
 #include <glm/glm.hpp>
+#include "Frustum.h"
+
+enum class CameraMovemnt {
+    FOWARD,
+    BACKWARD,
+    LEFT,
+    RIGHT,
+    UP,
+    DOWN
+}:
 
 class CameraComponent : public Component {
     private:
@@ -21,4 +31,5 @@ class CameraComponent : public Component {
         void SetPerspective(float fov, float aspect, float near, float far);
         glm::mat4 GetViewMatrix() const;
         glm::mat4 GetProjectionMatrix() const;
+        Frustum GetFrustum() const;
 };
