@@ -1,5 +1,6 @@
 #include "InputSystem.h"
 #include "Events.h"
+#include "KeyCodes.h"
 
 void InputSystem::Update(){
     //I can poll input events from the platform here
@@ -9,7 +10,7 @@ void InputSystem::Update(){
     //ProcessKeyPress(KEY_W, false);
 }
 
-void InputSystem::ProcessKeyPress(int keyCode, bool repeat){
+void InputSystem::ProcessKeyPress(KeyCode keyCode, bool repeat){
     bool& keyState = keyStates[keyCode];
 
     if(!keyState || repeat){
@@ -21,7 +22,7 @@ void InputSystem::ProcessKeyPress(int keyCode, bool repeat){
     keyState = true;
 }
 
-void InputSystem::ProcessKeyRelease(int keyCode, bool repeat){
+void InputSystem::ProcessKeyRelease(KeyCode keyCode, bool repeat){
     bool& keyState = keyStates[keyCode];
 
     if(!keyState || repeat){

@@ -4,15 +4,6 @@
 
 class Frustum;
 
-enum class CameraMovemnt {
-    FOWARD,
-    BACKWARD,
-    LEFT,
-    RIGHT,
-    UP,
-    DOWN
-}:
-
 class CameraComponent : public Component {
     private:
         float fieldOfView = 45.0f;

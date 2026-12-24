@@ -18,16 +18,22 @@ class WindowResizeEvent : public Event {
         DEFINE_EVENT_TYPE_CATEGORY(WindowResizeEvent, static_cast<int>(EventCategory::Window));
 };
 
+class WindowCloseEvent : public Event {
+    private:
+
+    public:
+};
+
 //example with categories
 class KeyPressEvent : public Event {
     private:
-        int keyCode;
+        KeyCode keyCode;
         bool repeat;
 
     public:
-        KeyPressEvent(int key, bool isRepeat) : keyCode(key), repeat(isRepeat) {}
+        KeyPressEvent(KeyCode key, bool isRepeat) : keyCode(key), repeat(isRepeat) {}
 
-        int GetKeyCode() const { return keyCode; }
+        KeyCode GetKeyCode() const { return keyCode; }
         bool IsRepeat() const { return repeat; }
 
         DEFINE_EVENT_TYPE_CATEGORY(KeyPressEvent,
@@ -38,13 +44,13 @@ class KeyPressEvent : public Event {
 //example with categories
 class KeyReleaseEvent : public Event {
     private:
-        int keyCode;
+        KeyCode keyCode;
         bool repeat;
 
     public:
-        KeyReleaseEvent(int key, bool isRepeat) : keyCode(key), repeat(isRepeat) {}
+        KeyReleaseEvent(KeyCode key, bool isRepeat) : keyCode(key), repeat(isRepeat) {}
 
-        int GetKeyCode() const { return keyCode; }
+        KeyCode GetKeyCode() const { return keyCode; }
         bool IsRepeat() const { return repeat; }
 
         DEFINE_EVENT_TYPE_CATEGORY(KeyReleaseEvent,
