@@ -1,8 +1,10 @@
 #pragma once
-#include "Event.h"
-#include "EventListener.h"
 #include <queue>
 #include <memory>
+
+
+class Event;
+class EventListener;
 
 //enhanced event bus with category filtering for listeners & priority
 class EventBus {

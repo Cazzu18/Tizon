@@ -1,4 +1,6 @@
 #include "tizon/core/Window.h"
+#include "tizon/input/InputSystem.h"
+#include "tizon/platform/window/WindowsWindow.h"
 
 //Why the Factory? Well because Linux
 

@@ -1,7 +1,8 @@
 #pragma once
 #include <unordered_map>
-#include "EventBus.h"
 #include "KeyCodes.h"
+
+class EventBus;
 
 //potential use of the event system
 class InputSystem{

@@ -1,12 +1,12 @@
 #include <iostream>
 #include <stdexcept>
-#include "src/engine/platform/window/Window.h"
+#include "src/Application.h"
 
 int main()
 {
     try{
-        Window app;
-        app.run();
+        Application app;
+        app.Run();
     }
     catch (const std::exception& e){
         std::cerr << e.what() << std::endl;

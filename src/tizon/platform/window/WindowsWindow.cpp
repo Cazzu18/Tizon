@@ -48,7 +48,7 @@ WindowsWindow::WindowsWindow(InputSystem& inputSystem, const WindowProps& props)
     }
 
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API); //do not create an OpenGL context
-    glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE); //disabling window resizing for now
+    glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE); //window resizing
 
     window = glfwCreateWindow(static_cast<int>(props.Width), static_cast<int>(props.Height), props.Title.c_str(), nullptr, nullptr);
     

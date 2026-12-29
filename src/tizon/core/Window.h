@@ -19,7 +19,7 @@ struct WindowProps {
 class Window {
     public:
     	//To forward window events to the application (like framebuffer resizes)
-        using EventCallbackFn = std::function<void(Event&)>;
+        using EventCallbackFn = std::function<void(Event&)>; //This is a type alias that defines a callback function SIGNATURE that takes an Event reference and returns void.
 
         virtual ~Window() = default;
         virtual void OnUpdate() = 0;

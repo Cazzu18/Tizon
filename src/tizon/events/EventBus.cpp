@@ -1,4 +1,6 @@
 #include "EventBus.h"
+#include "Event.h"
+#include "EventListener.h"
 #include <iostream>
 #include <algorithm>
 
@@ -6,6 +8,7 @@ void EventBus::AddListener(EventListener* listener, int categoryFilter, int prio
     listeners.push_back({listener, categoryFilter, priority});
 
     //sorting listeners by priority (higher priority first)
+    //TODO: consider using a more efficient sort like SIMD or a priority queue if performance becomes an issue
     std::sort(listeners.begin(), listeners.end(),
                 [](const ListenerInfo& a, const ListenerInfo& b){
                     return a.priority > b.priority;

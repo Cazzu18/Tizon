@@ -32,8 +32,8 @@
 
 class Application {
     private:
-        EventBus eventBus;
-        InputSystem inputSystem;
+        EventBus eventBus; //publishes events to listeners
+        InputSystem inputSystem; //create events and calls the EventBus to publish them to listeners
         std::unique_ptr<Window> window;
         bool minimized = false;
 
