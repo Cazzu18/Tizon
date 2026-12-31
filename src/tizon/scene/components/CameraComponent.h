@@ -4,6 +4,8 @@
 
 class Frustum;
 
+//TODO: Investigate whether I need to implement OnInitialize, OnDestroy, Update, Render (found in Component.h)
+
 class CameraComponent : public Component {
     private:
         float fieldOfView = 45.0f;

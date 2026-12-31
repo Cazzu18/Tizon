@@ -1,6 +1,5 @@
 #pragma once
 #include "ComponentTypeIDSystem.h"
-#include <cstddef>
 
 class Entity; //forward declaration
 
@@ -35,6 +34,7 @@ class Component{
         }
 
     protected:
+        //OPTIONAL hooks because they are defined with empty bodies.
         virtual void OnInitialize() {}
         virtual void OnDestroy() {}
         virtual void Update(float deltaTime) {}

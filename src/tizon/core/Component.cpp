@@ -6,6 +6,7 @@
 //Adding virtual tells the compiler to look at the actual OBJECT type at runtime instead.
 Component::~Component(){
     if(state != State::Destroyed){
+        state = State::Destroying;
         OnDestroy();
         state = State::Destroyed;
     }

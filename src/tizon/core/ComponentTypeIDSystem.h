@@ -3,8 +3,7 @@
 
 class ComponentTypeIDSystem {
     private:
-        static std::size_t nextTypeID;
-
+        inline static std::size_t nextTypeID = 0;
     public:
         template<typename T>
         static std::size_t GetTypeID() {
