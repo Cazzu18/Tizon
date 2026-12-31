@@ -1,9 +1,9 @@
 #pragma once
-#include <iostream>
 #include <vulkan/vulkan_raii.hpp>
 
 class RenderPassManager;
 class CullingSystem;
+class CameraComponent;
 
 class Renderer {
     private:
@@ -22,7 +22,7 @@ class Renderer {
 
     public:
         Renderer(vk::raii::Device& dev, vk::Queue queue);
-        void SetCamera(Camera* camera){cullingSystem.SetCamera(camera);}
+        void SetCamera(CameraComponent* camera);
         void Render(const std::vector<Entity*>& entities);
     private:
         void SetupRenderPasses();

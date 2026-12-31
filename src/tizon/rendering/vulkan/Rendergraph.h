@@ -1,6 +1,7 @@
 #pragma once
 #include <unordered_map>
 #include <vulkan/vulkan_raii.hpp>
+#include <functional>
 
 
 //TODO: Extend for frames?

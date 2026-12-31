@@ -1,7 +1,7 @@
 #include "CullingSystem.h"
 #include "MeshComponent.h"
 #include "TransformComponent.h"
-#include "Camera.h" //create or us cameracomponent.h
+#include "CameraComponent.h" //create or us cameracomponent.h
 #include "BoundingBox.h"
 #include "Frustum.h"
 

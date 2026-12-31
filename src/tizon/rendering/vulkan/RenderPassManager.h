@@ -7,6 +7,8 @@
 #include <vulkan/vulkan_raii.hpp>
 #include "CullingSystem.h"
 
+
+//NOTICE: I will utilize rendergraph over renderpassmanager but keep the concrete render pass classes from this file
 //forward declarations
 class RenderPass;
 class RenderTarget;

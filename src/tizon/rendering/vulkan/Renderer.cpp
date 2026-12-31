@@ -4,6 +4,9 @@
 #include <iostream>
 #include <vulkan/vulkan_raii.hpp>
 
+
+void Renderer::SetCamera(CameraComponent* camera){cullingSystem.SetCamera(camera);}
+
 Renderer::Renderer(vk::raii::Device& dev, vk::Queue queue) : device(dev), graphicsQueue(queue){
     //Create command pool
     //...

@@ -7,18 +7,18 @@
 /*
     Before rendering, we need to determine which object are visible to the camera. This is culling.
 */
-class Camera;
+class CameraComponent;
 class BoundingBox;
 
 class CullingSystem {
     private:
-        Camera* camera;
+        CameraComponent* camera;
         std::vector<Entity*> visibleEntities;
         
     public:
-        explicit CullingSystem(Camera* cam) : camera(cam) {}
+        explicit CullingSystem(CameraComponent* cam) : camera(cam) {}
 
-        void SetCamera(Camera* cam){ camera = cam; }
+        void SetCamera(CameraComponent* cam){ camera = cam; }
 
         void CullScene(const std::vector<Entity*>& allEntities);
 
